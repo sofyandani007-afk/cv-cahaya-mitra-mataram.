@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - CV CAHAYA MITRA MATARAM</title>
+    <meta name="description" content="Mitra Terpercaya, Solusi Usaha Anda. Melayani Perdagangan, Pariwisata, dan Jasa Kreatif Terintegrasi di NTB.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- PENGATURAN UMUM & WARNA --- */
+        :root {
+            --primary-color: #003399; /* Biru Tua CMM */
+            --primary-dark: #002266;
+            --accent-color: #FFD700;  /* Kuning Emas Matahari */
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --light-bg: #f8faff;
+            --border-color: #e1e4e8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { line-height: 1.6; color: var(--text-dark); overflow-x: hidden; }
+
+        /* --- NAVIGASI --- */
+        nav {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- UPDATE: CSS UNTUK GAMBAR LOGO --- */
+        .logo img {
+            height: 55px; /* Tinggi Logo */
+            width: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .brand {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text .sub-brand {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-dark); 
+            font-weight: 500; 
+            transition: 0.3s; 
+            font-size: 0.95rem;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 51, 153, 0.9), rgba(0, 34, 102, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 1rem; 
+            font-weight: 800;
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        
+        .hero p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2.5rem; 
+            opacity: 0.9; 
+            max-width: 700px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            font-weight: 300;
+        }
+        
+        .btn { 
+            padding: 14px 35px; 
+            background: var(--accent-color); 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            transition: 0.3s; 
+            border: 2px solid var(--accent-color); 
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn:hover { 
+            background: transparent; 
+            color: var(--white); 
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 10px;
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* --- SECTIONS --- */
+        .section { padding: 5rem 5%; }
+        .section-title { text-align: center; margin-bottom: 3.5rem; }
+        .section-title h2 { 
+            font-size: 2.2rem; 
+            color: var(--primary-color); 
+            margin-bottom: 15px; 
+            font-weight: 700;
+        }
+        .line { 
+            width: 80px; 
+            height: 4px; 
+            background: var(--accent-color); 
+            margin: 0 auto; 
+            border-radius: 2px;
+        }
+        .bg-light { background-color: var(--light-bg); }
+
+        /* --- ABOUT & SERVICES --- */
+        .about-grid { 
+            display: grid; 
+            grid-template-columns: 1.2fr 0.8fr; 
+            gap: 4rem; 
+            align-items: center; 
+        }
+        
+        .about-text h3 { color: var(--primary-color); margin-bottom: 1rem; }
+        
+        .core-values { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .core-values .badge { 
+            background: var(--white); 
+            padding: 8px 18px; 
+            border-radius: 50px; 
+            border: 1px solid var(--primary-color); 
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px var(--accent-color), 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .about-image img:hover { transform: scale(1.02); }
+
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 2rem; 
+        }
+        
+        .service-card { 
+            background: var(--white); 
+            padding: 2.5rem 2rem; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            text-align: center; 
+            transition: all 0.4s ease; 
+            border-bottom: 4px solid transparent;
+            height: 100%;
+        }
+        
+        .service-card:hover { 
+            transform: translateY(-10px); 
+            border-bottom-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon { 
+            font-size: 3rem; 
+            color: var(--primary-color); 
+            margin-bottom: 1.5rem; 
+            background: var(--light-bg);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .service-card h3 { margin-bottom: 1rem; color: var(--text-dark); }
+        .service-card p { font-size: 0.95rem; color: var(--text-light); }
+
+        /* --- LEGAL TABLE --- */
+        .legal-wrapper {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .legal-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: var(--white); 
+            min-width: 600px;
+        }
+        
+        .legal-table th, .legal-table td { 
+            padding: 18px 25px; 
+            text-align: left; 
+            border-bottom: 1px solid var(--border-color); 
+        }
+        
+        .legal-table th { 
+            background-color: var(--primary-color); 
+            color: var(--white); 
+            width: 30%; 
+            font-weight: 500;
+        }
+
+        .legal-table tr:hover td { background-color: #f9f9f9; }
+        .legal-table tr:last-child td { border-bottom: none; }
+
+        /* --- PORTFOLIO (VIDEO) --- */
+        .portfolio-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .video-wrapper { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            overflow: hidden; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            transition: 0.3s;
+        }
+        
+        .video-wrapper:hover { transform: scale(1.02); z-index: 2; }
+        /* Update CSS agar mendukung iframe (YouTube/Drive) DAN tag video biasa */
+        .video-wrapper iframe, 
+        .video-wrapper video { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            object-fit: cover; /* Agar video file lokal mengisi area dengan rapi */
+        }
+
+        /* --- FOOTER & WHATSAPP --- */
+        footer { 
+            background: #111; 
+            color: #ccc; 
+            padding: 4rem 5% 1rem; 
+        }
+        
+        .footer-content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 3rem; 
+            margin-bottom: 3rem; 
+        }
+        
+        .footer-section h4 { 
+            color: var(--white); 
+            margin-bottom: 1.5rem; 
+            font-size: 1.2rem;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 10px;
+        }
+        
+        .footer-section p { margin-bottom: 0.8rem; font-size: 0.95rem; }
+        .footer-section i { width: 25px; color: var(--accent-color); }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid #333; 
+            padding-top: 20px; 
+            text-align: center; 
+            font-size: 0.9rem;
+        }
+
+        .wa-float { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            background-color: #25d366; 
+            color: white; 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 30px; 
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); 
+            z-index: 9999; 
+            text-decoration: none;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .wa-float:hover { transform: scale(1.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { margin-top: 2rem; text-align: center; }
+            .about-image img { box-shadow: 10px 10px 0px var(--accent-color); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: 0.4s ease-in-out;
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            .nav-links li { margin: 1.5rem 0; }
+            
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .btn { width: 100%; margin-bottom: 10px; margin-left: 0; }
+            
+            .legal-table th, .legal-table td { display: block; width: 100%; }
+            .legal-table th { background: #f0f4ff; color: var(--primary-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <!-- 
+                TIPS LOGO GOOGLE DRIVE:
+                Cukup tempel link 'Share' Google Drive biasa di src="" di bawah ini.
+                Script di bawah akan otomatis memperbaikinya.
+                Saat ini saya kembalikan ke logo Postimages sebagai contoh default.
+            -->
+            <img id="company-logo" src="https://i.postimg.cc/vZZk7VnR/logo-png.png" alt="Logo CMM">
+            
+            <div class="logo-text">
+                <span class="brand">CV CAHAYA MITRA</span>
+                <span class="sub-brand">MATARAM</span>
+            </div>
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-list">
+            <li><a href="#home" onclick="closeMenu()">Beranda</a></li>
+            <li><a href="#about" onclick="closeMenu()">Tentang Kami</a></li>
+            <li><a href="#services" onclick="closeMenu()">Layanan</a></li>
+            <li><a href="#portfolio" onclick="closeMenu()">Portofolio</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Partner Bisnis Terintegrasi di Nusa Tenggara Barat</h1>
+            <p>Kami menyediakan solusi lengkap mulai dari perdagangan umum, pariwisata, hingga jasa kreatif untuk mendukung pertumbuhan usaha Anda.</p>
+            <div style="margin-top: 2rem;">
+                <a href="#contact" class="btn">Hubungi Kami</a>
+                <a href="#services" class="btn btn-outline">Lihat Layanan</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="section-title">
+            <h2>Tentang Perusahaan</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Visi Kami</h3>
+                <p style="font-style: italic; font-size: 1.1rem; color: #555;">"Menjadi perusahaan multisektor terkemuka di Nusa Tenggara Barat yang terpercaya, profesional, dan mampu memberikan solusi layanan terintegrasi."</p>
+                <br>
+                <h3>Nilai Inti (MITRA)</h3>
+                <div class="core-values">
+                    <span class="badge"><i class="fas fa-check-circle"></i> Mutu</span>
+                    <span class="badge"><i class="fas fa-star"></i> Integritas</span>
+                    <span class="badge"><i class="fas fa-handshake"></i> Terpercaya</span>
+                    <span class="badge"><i class="fas fa-bolt"></i> Responsif</span>
+                    <span class="badge"><i class="fas fa-sync-alt"></i> Adaptif</span>
+                </div>
+                <br>
+                <p>Didirikan di Mataram, CV Cahaya Mitra Mataram hadir dengan legalitas lengkap untuk melayani kebutuhan B2B (Business to Business) dan B2C (Business to Consumer) Anda dengan standar profesionalitas tinggi.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tim Kerja CMM">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section bg-light">
+        <div class="section-title">
+            <h2>Layanan & Produk</h2>
+            <div class="line"></div>
+            <p style="margin-top:10px; max-width: 600px; margin-left: auto; margin-right: auto;">Kami menawarkan beragam layanan profesional sesuai dengan KBLI resmi untuk memenuhi kebutuhan bisnis dan gaya hidup.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-box-open"></i></div>
+                <h3>Perdagangan Umum</h3>
+                <p>Distribusi ATK, perlengkapan komputer, tekstil, makanan & minuman, hingga penyediaan kendaraan bermotor bekas berkualitas terjamin.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-plane-departure"></i></div>
+                <h3>Tour & Travel</h3>
+                <p>Biro perjalanan wisata domestik, reservasi tiket & hotel, serta penyewaan angkutan bus pariwisata untuk eksplorasi keindahan Lombok.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Food & Beverage</h3>
+                <p>Pengelolaan manajemen rumah makan, restoran, kafe, serta layanan katering untuk event dengan standar kebersihan tinggi.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-camera-retro"></i></div>
+                <h3>Kreatif & Lifestyle</h3>
+                <p>Jasa fotografi profesional, dekorasi interior, aktivitas desain khusus, salon kecantikan, spa, hingga manajemen event (EO).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="legal" class="section">
+        <div class="section-title">
+            <h2>Legalitas Perusahaan</h2>
+            <div class="line"></div>
+            <p style="margin-top:10px;">Kami beroperasi di bawah payung hukum yang sah dan transparan.</p>
+        </div>
+        <div class="legal-wrapper">
+            <table class="legal-table">
+                <tr>
+                    <th>Nama Perusahaan</th>
+                    <td><strong>CV CAHAYA MITRA MATARAM</strong></td>
+                </tr>
+                <tr>
+                    <th>Nomor Induk Berusaha (NIB)</th>
+                    <td>1405250130233</td>
+                </tr>
+                <tr>
+                    <th>NPWP Perusahaan</th>
+                    <td>1000 0000 0200 3324</td>
+                </tr>
+                <tr>
+                    <th>SK Kemenkumham</th>
+                    <td>AHU-0028559-AH.01.16 Tahun 2025</td>
+                </tr>
+                <tr>
+                    <th>Tanggal Terdaftar</th>
+                    <td>08 Mei 2025</td>
+                </tr>
+                <tr>
+                    <th>Alamat Operasional</th>
+                    <td>Jl. Transmigrasi No. 2 Majeluk, Pejanggik, Mataram, NTB</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section bg-light">
+        <div class="section-title">
+            <h2>Galeri Matanusa Project</h2>
+            <div class="line"></div>
+            <p>Dokumentasi aktivitas lapangan dan proyek kreatif kami.</p>
+            <br>
+            <a href="https://www.instagram.com/matanusa_project" target="_blank" class="btn" style="background: #E1306C; border-color: #E1306C; color: white; padding: 10px 25px;">
+                <i class="fab fa-instagram"></i> Follow @matanusa_project
+            </a>
+        </div>
+        
+        <div class="portfolio-grid">
+            <!-- Video 1 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1HXhgTHyBP_0r4itXbXgbQZC8b8quswE4/preview" 
+                    title="Matanusa Project 1" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1P1L9BGeoR_shJmZ4ydwTP6owUokDOfB5/preview" 
+                    title="Matanusa Project 2" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1sU1qEDwevWIUiv64Lb0bjkBKOHpACytM/preview" 
+                    title="Matanusa Project 3" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1i7GKX9z080mZBjfrkTKLSC-73jUoqXWF/preview" 
+                    title="Matanusa Project 4" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1_xnLufaUL4O3xoBKnC0D-LYEOQRSoNMT/preview" 
+                    title="Matanusa Project 5" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/1IJEQT47wgWSS9fl6UGMl7XGfT5orNVTV/preview" 
+                    title="Matanusa Project 6" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Video 7 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://drive.google.com/file/d/13IwPss1T4tbZQVDMee6afUOtd0o21yLq/preview" 
+                    title="Matanusa Project 7" 
+                    style="border:0;" 
+                    allow="autoplay" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CV CAHAYA MITRA MATARAM</h4>
+                <p>Mitra andalan Anda untuk solusi bisnis terintegrasi di Nusa Tenggara Barat. Kami mengutamakan kepuasan klien melalui pelayanan prima dan profesional.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak Kami</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Transmigrasi No. 2 Majeluk, Mataram, NTB 83127</p>
+                <p><i class="fas fa-phone"></i> +62 878-6837-7198</p>
+                <p><i class="fas fa-envelope"></i> cahayamitramataram76@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Terhubung Dengan Kami</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com/matanusa_project" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 CV Cahaya Mitra Mataram. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Tombol WhatsApp Mengambang -->
+    <a href="https://wa.me/6287868377198?text=Halo%20CV%20Cahaya%20Mitra%20Mataram,%20saya%20tertarik%20dengan%20layanan%20Anda." class="wa-float" target="_blank" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Script untuk Mobile Menu
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+        const navIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            
+            // Ubah icon dari burger ke silang (X)
+            if (navList.classList.contains('active')) {
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu saat link diklik
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navList.classList.remove('active');
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        }
+
+        // --- SCRIPT OTOMATIS FIX GOOGLE DRIVE IMAGE ---
+        // Script ini akan berjalan saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", function() {
+            var logoImg = document.getElementById('company-logo');
+            var originalSrc = logoImg.src;
+
+            // Cek apakah user memasukkan link Google Drive biasa
+            if (originalSrc.includes('drive.google.com/file/d/')) {
+                // Ambil ID File dari link
+                var fileId = originalSrc.split('/d/')[1].split('/')[0];
+                
+                // Ubah menjadi link format gambar yang benar
+                var newSrc = 'https://drive.google.com/uc?export=view&id=' + fileId;
+                
+                // Terapkan link baru ke logo
+                logoImg.src = newSrc;
+                console.log("Auto-fix logo Drive link:", newSrc);
+            }
+        });
+    </script>
+
+</body>
+</html>
